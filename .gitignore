@@ -1,0 +1,19 @@
+# Clojure CLI cache (resolved classpath)
+.cpcache/
+
+# Build output
+target/
+
+# REPL / editor tooling
+.nrepl-port
+.calva/
+.lsp/.cache/
+.clj-kondo/.cache/
+
+# Local environment overrides
+.env
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
