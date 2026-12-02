@@ -1,6 +1,8 @@
 {:paths ["src" "resources"]
 
- :deps {org.clojure/clojure {:mvn/version "1.12.7"}}
+ :deps {org.clojure/clojure               {:mvn/version "1.12.7"}
+        com.github.seancorfield/next.jdbc {:mvn/version "1.4.72"}
+        org.postgresql/postgresql         {:mvn/version "42.7.15"}}
 
  :aliases
  {;; clojure -M:run [args]  -> calls pg-summary.core/-main
