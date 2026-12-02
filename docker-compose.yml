@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pg-summary-db
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+    ports:
+      # host 5433 -> container 5432, so it never clashes with a local Postgres on 5432
+      - "5433:5432"
+    volumes:
+      # Every *.sql file here runs once, in name order, when the database is first created
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h 127.0.0.1 checks over TCP: during first-run seeding Postgres only listens on a
+      # local socket, so this stays unhealthy until seeding is done and the real server is up
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d shop"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
