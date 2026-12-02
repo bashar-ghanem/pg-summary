@@ -7,4 +7,11 @@
 
  :aliases
  {;; clojure -M:run [args]  -> calls pg-summary.core/-main
-  :run {:main-opts ["-m" "pg-summary.core"]}}}
+  :run {:main-opts ["-m" "pg-summary.core"]}
+
+  ;; clojure -X:test                            -> all tests (needs the Docker DB)
+  ;; clojure -X:test :excludes '[:integration]' -> only tests that need no DB
+  :test {:extra-paths ["test"]
+         :extra-deps  {io.github.cognitect-labs/test-runner
+                       {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+         :exec-fn     cognitect.test-runner.api/test}}}
